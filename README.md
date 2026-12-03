@@ -6,7 +6,7 @@
 
 ![am-i-ai hero](hero.png)
 
-A lightweight, portable shell library for detecting whether code is being executed by an AI coding agent. Used by [ai-aligned-git](https://github.com/ai-ecoverse/ai-aligned-git) and [ai-aligned-gh](https://github.com/ai-ecoverse/ai-aligned-gh) to provide proper AI attribution.
+A lightweight, portable shell library for detecting whether code is being executed by an AI coding agent. Used by the [ai-aligned tools](#related-projects), such as [ai-aligned-git](https://github.com/ai-ecoverse/ai-aligned-git) and [ai-aligned-gh](https://github.com/ai-ecoverse/ai-aligned-gh), to tell agents from humans.
 
 ## Why?
 
@@ -198,8 +198,14 @@ To add detection for a new AI tool:
 
 Part of the **[AI Ecoverse](https://github.com/ai-ecoverse/.github)** - tools for AI-assisted development:
 
-- **[ai-aligned-git](https://github.com/ai-ecoverse/ai-aligned-git)** - Git wrapper for safe AI commits (uses am-i-ai)
-- **[ai-aligned-gh](https://github.com/ai-ecoverse/ai-aligned-gh)** - GitHub CLI wrapper for AI attribution (uses am-i-ai)
+- **[ai-aligned-git](https://github.com/ai-ecoverse/ai-aligned-git)** - Git wrapper: no `git add .` for agents, and their commits are attributed
+- **[ai-aligned-gh](https://github.com/ai-ecoverse/ai-aligned-gh)** - GitHub CLI wrapper: agent actions show up as as-a-bot[bot] on your behalf
+- **[ai-aligned-zsh](https://github.com/ai-ecoverse/ai-aligned-zsh)** - a zsh that parses bash the way agents expect
+- **[ai-aligned-pkill](https://github.com/ai-ecoverse/ai-aligned-pkill)** - GNU-semantics pkill and pgrep for agents on macOS
+- **[ai-aligned-xcode](https://github.com/ai-ecoverse/ai-aligned-xcode)** - Xcode toolchain shim: one simulator per agent, budgeted builds
+- **[ai-aligned-chrome](https://github.com/ai-ecoverse/ai-aligned-chrome)** - keeps test browsers out of the macOS login keychain
+- **[ai-aligned-bq](https://github.com/ai-ecoverse/ai-aligned-bq)** - BigQuery cost guardrails: mandatory dry run, per-query cap, daily budget
+- **[ai-aligned-wrangler](https://github.com/ai-ecoverse/ai-aligned-wrangler)** - steers agents from wrangler to the cf CLI
 - **[yolo](https://github.com/ai-ecoverse/yolo)** - AI CLI launcher with worktree isolation
 - **[as-a-bot](https://github.com/ai-ecoverse/as-a-bot)** - GitHub App token broker
 - **[vibe-coded-badge-action](https://github.com/ai-ecoverse/vibe-coded-badge-action)** - AI contribution badges
