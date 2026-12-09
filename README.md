@@ -67,6 +67,7 @@ ami_detect_all
 |------|------------------|---------------------|
 | [Claude Code](https://claude.ai/claude-code) | Process + env | `CLAUDECODE`, `CLAUDE_CODE_ENTRYPOINT` |
 | [Gemini](https://codeassist.google/) | Process + env | `GEMINI_CLI` |
+| [Antigravity](https://antigravity.google) | Process + env | `ANTIGRAVITY_AGENT` (process tree: `agy` CLI) |
 | [Codex](https://openai.com/codex/) | Process + env | `CODEX_CLI`, `CODEX_SANDBOX`, `CODEX_SHELL`, `CODEX_THREAD_ID` |
 | [Cursor](https://cursor.com) | Process + env | `CURSOR_AGENT` |
 | [Aider](https://aider.chat) | Process + env | `OR_APP_NAME=Aider` |
@@ -111,7 +112,7 @@ Zed presents a unique challenge because it sets environment variables for all te
 When multiple AI tools are detected (e.g., Claude running inside Cursor), the more specific tool takes precedence:
 
 ```
-Amp > Codex > Aider > Grok > Claude > Gemini > Qwen > Droid > OpenCode >
+Amp > Codex > Aider > Grok > Claude > Antigravity > Gemini > Qwen > Droid > OpenCode >
 Cursor > Copilot > Kimi > OpenHands > Cline > Roo > Windsurf >
 Crush > Goose > Zed
 ```
