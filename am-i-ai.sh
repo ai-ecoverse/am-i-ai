@@ -80,6 +80,15 @@ ami_check_env() {
         _ami_debug "Detected Pi via environment variable"
     fi
 
+    # Google Antigravity detection (desktop app agent terminals and the `agy` CLI)
+    # ANTIGRAVITY_AGENT is set in agent-driven terminals only, not in terminals a
+    # human opens in the Antigravity IDE (same marker used by vercel/detect-agent
+    # and firebase-tools).
+    if [ -n "$ANTIGRAVITY_AGENT" ]; then
+        detected="$detected antigravity"
+        _ami_debug "Detected Antigravity via environment variable"
+    fi
+
     # Gemini detection
     if [ -n "$GEMINI_CLI" ]; then
         detected="$detected gemini"
@@ -223,7 +232,7 @@ ami_check_env() {
 # (which cost ~450 processes and ~1.4 s per call). Total cost is a handful of
 # processes: ps+awk to find the ancestor chain, then ps+ps+tr for the names.
 # Matching semantics are unchanged: case-insensitive substring match against
-# each ancestor's comm and command, whole-word match for roo/droid, and
+# each ancestor's comm and command, whole-word match for roo/droid/agy, and
 # space-bounded token match for pi.
 ami_check_ps_tree() {
     local detected=""
@@ -288,8 +297,10 @@ ami_check_ps_tree() {
 
         # Patterns in the original detection order ("pattern:tool"). Plain entries
         # are case-insensitive substring matches against comm and command (same as
-        # ami_process_contains); cursor-agent avoids Cursor IDE terminals.
-        for pattern in claude:claude gemini:gemini codex:codex aider:aider qwen:qwen \
+        # ami_process_contains); cursor-agent avoids Cursor IDE terminals. Antigravity
+        # matches only the `agy` CLI (whole word), not the "antigravity" IDE process,
+        # which also hosts human terminals.
+        for pattern in claude:claude agy:antigravity gemini:gemini codex:codex aider:aider qwen:qwen \
                        zed:zed opencode:opencode cursor-agent:cursor kimi:kimi \
                        crush:crush goose:goose grok:grok pi:pi auggie:auggie \
                        cline:cline roo:roo windsurf:windsurf droid:droid; do
@@ -302,9 +313,9 @@ ami_check_ps_tree() {
                     # false positives on pip/mpi/picocom/etc.
                     [[ " $c $a " == *" pi "* || " $c $a " == *" pi-coding-agent "* ]] || continue
                     ;;
-                roo|droid)
-                    # Whole-word match (like grep -w): avoids "kangaroo" for Roo Code
-                    # and "android-studio" for Droid.
+                roo|droid|antigravity)
+                    # Whole-word match (like grep -w): avoids "kangaroo" for Roo Code,
+                    # "android-studio" for Droid, and stray "agy" substrings for Antigravity.
                     [ -n "$words" ] || words=" ${c//[![:alnum:]_]/ } ${a//[![:alnum:]_]/ } "
                     [[ "$words" == *" $pattern "* ]] || continue
                     ;;
@@ -369,8 +380,10 @@ ami_detect() {
     _ami_debug "Process tree detected: '$ps_detected'"
     _ami_debug "Combined detected: '$all_detected'"
 
-    # Priority order: Amp > Codex > Aider > Grok > Pi > Claude > Gemini > Qwen > Droid > OpenCode > Cursor > Copilot > Kimi > OpenHands > Cline > Roo > Windsurf > Crush > Goose > Auggie > Zed
+    # Priority order: Amp > Codex > Aider > Grok > Pi > Claude > Antigravity > Gemini > Qwen > Droid > OpenCode > Cursor > Copilot > Kimi > OpenHands > Cline > Roo > Windsurf > Crush > Goose > Auggie > Zed
     # Zed is last because it often hosts other AI tools
+    # Antigravity precedes Gemini because it keeps its config under ~/.gemini,
+    # so its process tree can also match "gemini"
     # More specific AI tools take precedence over IDE-level tools
     if [[ "$all_detected" =~ "amp" ]]; then
         _ami_debug "Final result: amp"
@@ -390,6 +403,9 @@ ami_detect() {
     elif [[ "$all_detected" =~ "claude" ]]; then
         _ami_debug "Final result: claude"
         echo "claude"
+    elif [[ "$all_detected" =~ "antigravity" ]]; then
+        _ami_debug "Final result: antigravity"
+        echo "antigravity"
     elif [[ "$all_detected" =~ "gemini" ]]; then
         _ami_debug "Final result: gemini"
         echo "gemini"
@@ -481,6 +497,7 @@ ami_get_email() {
     case "$tool" in
         "claude")   echo "noreply@anthropic.com" ;;
         "gemini")   echo "noreply@google.com" ;;
+        "antigravity") echo "noreply@google.com" ;;
         "codex")    echo "noreply@openai.com" ;;
         "aider")    echo "aider@aider.chat" ;;
         "qwen")     echo "noreply@alibaba.com" ;;
@@ -512,6 +529,7 @@ ami_get_name() {
     case "$tool" in
         "claude")   echo "Claude Code" ;;
         "gemini")   echo "Gemini" ;;
+        "antigravity") echo "Antigravity" ;;
         "codex")    echo "Codex" ;;
         "aider")    echo "Aider" ;;
         "qwen")     echo "Qwen Code" ;;
